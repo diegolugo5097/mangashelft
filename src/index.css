@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    background-color: #0a0a0f;
+    color: #f0ede8;
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+  }
+  input, button, select, textarea {
+    font-family: 'Syne', sans-serif;
+  }
+  select option {
+    background: #14131a;
+  }
+}
+
+@layer components {
+  .field-label {
+    @apply block text-xs uppercase tracking-widest text-muted mb-1;
+  }
+  .field-input {
+    @apply w-full bg-surface2 border border-white/10 text-paper px-3 py-2.5 text-sm outline-none transition-colors focus:border-accent;
+  }
+  .btn-primary {
+    @apply w-full py-3 bg-accent border-none text-white text-sm font-semibold uppercase tracking-widest cursor-pointer hover:opacity-85 transition-opacity;
+  }
+  .btn-secondary {
+    @apply px-5 py-2.5 bg-transparent border border-white/10 text-paper text-sm font-semibold uppercase tracking-widest cursor-pointer hover:border-accent hover:text-accent transition-colors;
+  }
+  .btn-danger {
+    @apply text-xs px-3 py-1.5 bg-transparent border border-manga-red/30 text-muted uppercase tracking-wide cursor-pointer hover:border-manga-red hover:text-manga-red transition-colors;
+  }
+  .badge {
+    @apply text-xs font-mono px-2 py-0.5 border uppercase tracking-wide;
+  }
+  .card {
+    @apply bg-surface border border-white/10;
+  }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeInUp { animation: fadeInUp 0.2s ease; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+.animate-pulse-dot { animation: pulse-dot 2s infinite; }
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.animate-spin-fast { animation: spin 0.7s linear infinite; }
